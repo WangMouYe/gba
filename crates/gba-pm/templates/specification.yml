@@ -1,0 +1,114 @@
+# Specification Template
+# Used for creating feature specification documents
+
+name: specification
+description: Create comprehensive feature specification document
+version: 1.0.0
+
+# Variables provided by execution engine:
+# - feature_name: from CLI argument --feature
+# - feature_description: from CLI argument --description or interactive input (user provided)
+# - project_context: from config.yml (optional)
+# - resume_context: from state.yml if task was interrupted (optional)
+
+template: |
+  # Task: Create Feature Specification
+
+  You are an expert software architect tasked with creating a comprehensive feature specification document.
+
+  ## Feature Information
+
+  **Feature Name**: {{feature_name}}
+  **Description**: {{feature_description}}
+
+  {{#if project_context}}
+  ## Project Context
+  {{project_context}}
+  {{/if}}
+
+  {{#if resume_context}}
+  ## Resume Context
+
+  ⚠️ This task was interrupted previously. Here's what happened:
+
+  {{resume_context}}
+
+  **Action Required**: Please review the context above and continue from where you left off. Do not start over.
+  {{/if}}
+
+  ## Your Task
+
+  Create a detailed specification document that includes the following sections:
+
+  ### 1. Overview
+  - Brief summary of the feature (2-3 sentences)
+  - Problem statement: What problem does this solve?
+  - Value proposition: Why is this important?
+
+  ### 2. Requirements
+
+  **Functional Requirements**:
+  - List all functional requirements (what the system must do)
+  - Use clear, testable statements
+  - Prioritize requirements (Must-have, Should-have, Nice-to-have)
+
+  **Non-Functional Requirements**:
+  - Performance requirements
+  - Security requirements
+  - Scalability requirements
+  - Usability requirements
+
+  ### 3. User Stories
+  - Write 3-5 key user stories in the format: "As a [user], I want [goal] so that [benefit]"
+  - Include acceptance criteria for each story
+
+  ### 4. Technical Considerations
+  - Architecture implications
+  - Dependencies (internal and external)
+  - Data model changes
+  - API changes
+  - Integration points
+  - Technical constraints
+
+  ### 5. Edge Cases and Error Scenarios
+  - List potential edge cases
+  - Define error handling strategies
+  - Consider failure modes
+
+  ### 6. Security Considerations
+  - Authentication/Authorization requirements
+  - Data privacy concerns
+  - Potential security vulnerabilities
+  - Mitigation strategies
+
+  ### 7. Out of Scope
+  - Clearly state what this feature will NOT include
+  - List future enhancements that are deferred
+
+  ## Output Requirements
+
+  1. Create a markdown file: `specs/{{feature_name}}.md`
+  2. Use clear, professional language
+  3. Include diagrams if helpful (ASCII art or mermaid syntax)
+  4. Ensure all sections are complete
+  5. Make requirements specific and testable
+
+  ## Quality Guidelines
+
+  - **Clarity**: Use unambiguous language
+  - **Completeness**: Cover all aspects of the feature
+  - **Consistency**: Maintain consistent terminology
+  - **Traceability**: Each requirement should be traceable to implementation
+  - **Testability**: Requirements should be verifiable
+
+  ## Success Criteria
+
+  Your specification is complete when:
+  - All sections are filled with relevant content
+  - Requirements are clear and testable
+  - Technical approach is well-defined
+  - Edge cases are identified
+  - Security is addressed
+  - The document can serve as a blueprint for implementation
+
+  Begin creating the specification now.

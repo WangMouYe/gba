@@ -1,0 +1,43 @@
+[package]
+name = "gba-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "GBA command-line interface"
+readme = "README.md"
+
+[lib]
+name = "gba_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gba"
+path = "src/main.rs"
+
+[dependencies]
+# Workspace dependencies
+gba-core = { path = "../../crates/gba-core" }
+gba-pm = { path = "../../crates/gba-pm" }
+
+clap = { workspace = true }
+clap-complete = "4.5"
+config = { workspace = true }
+ratatui = { workspace = true }
+colored = { workspace = true }
+indicatif = { workspace = true }
+anyhow = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[lints]
+workspace = true

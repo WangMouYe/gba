@@ -1,0 +1,22 @@
+[package]
+name = "gba-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "GBA core execution engine for Claude Agent SDK"
+
+[dependencies]
+tokio = { workspace = true }
+claude-agent-sdk-rs = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+
+[lints]
+workspace = true

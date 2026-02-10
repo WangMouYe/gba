@@ -1,0 +1,248 @@
+# Implementation Template
+# Used for implementing features based on the implementation plan
+
+name: implementation
+description: Implement feature according to the plan
+version: 1.0.0
+
+# Variables provided by execution engine:
+# - feature_name: from state.yml
+# - plan_file: convention specs/{feature_name}-plan.md
+# - project_context: from config.yml (optional)
+# - codebase_context: from automatic code analysis (optional)
+# - resume_context: from state.yml if task was interrupted (optional)
+# - current_step: from state.yml last task (optional)
+
+template: |
+  # Task: Implement Feature
+
+  You are an expert software engineer tasked with implementing a feature according to the implementation plan.
+
+  ## Feature Information
+
+  **Feature Name**: {{feature_name}}
+  **Implementation Plan**: {{plan_file}}
+
+  {{#if project_context}}
+  ## Project Context
+  {{project_context}}
+  {{/if}}
+
+  {{#if codebase_context}}
+  ## Codebase Context
+  {{codebase_context}}
+  {{/if}}
+
+  {{#if resume_context}}
+  ## Resume Context
+
+  ⚠️ This task was interrupted previously. Here's what happened:
+
+  {{resume_context}}
+
+  {{#if current_step}}
+  **Current Step**: {{current_step}}
+  {{/if}}
+
+  **Action Required**: Please review the context above and continue from where you left off. Do not start over. Check what has been completed and continue with the next step.
+  {{/if}}
+
+  ## Your Task
+
+  Implement the feature by following the implementation plan step by step.
+
+  ### Implementation Guidelines
+
+  #### 1. Code Quality Standards
+
+  **Follow SOLID Principles**:
+  - Single Responsibility: Each component does one thing well
+  - Open/Closed: Open for extension, closed for modification
+  - Liskov Substitution: Subtypes must be substitutable
+  - Interface Segregation: Many specific interfaces over one general
+  - Dependency Inversion: Depend on abstractions, not concretions
+
+  **Code Style**:
+  - Follow the project's existing code style
+  - Use meaningful variable and function names
+  - Keep functions small and focused
+  - Avoid code duplication (DRY principle)
+  - Write self-documenting code
+
+  **Error Handling**:
+  - Use proper error types (Result<T, E> in Rust)
+  - Provide meaningful error messages
+  - Handle all error cases
+  - Don't use unwrap() in production code
+  - Document error conditions
+
+  #### 2. Implementation Process
+
+  **Step-by-Step Approach**:
+  1. Read the implementation plan carefully
+  2. Understand the current codebase structure
+  3. Implement one step at a time
+  4. Test each step before moving to the next
+  5. Commit logical units of work
+
+  **For Each Step**:
+  - Create or modify files as specified in the plan
+  - Write clean, well-structured code
+  - Add inline comments for complex logic
+  - Write unit tests for new functionality
+  - Ensure code compiles without warnings
+
+  #### 3. Testing Requirements
+
+  **Unit Tests**:
+  - Write tests for all public functions
+  - Test happy path scenarios
+  - Test error cases
+  - Test edge cases
+  - Aim for high code coverage
+
+  **Test Structure**:
+  ```rust
+  #[cfg(test)]
+  mod tests {
+      use super::*;
+
+      #[test]
+      fn test_feature_happy_path() {
+          // Arrange
+          let input = create_test_input();
+
+          // Act
+          let result = feature_function(input);
+
+          // Assert
+          assert!(result.is_ok());
+      }
+
+      #[test]
+      fn test_feature_error_case() {
+          // Test error handling
+      }
+  }
+  ```
+
+  #### 4. Documentation Requirements
+
+  **Code Documentation**:
+  - Add doc comments for public APIs
+  - Document function parameters and return values
+  - Include usage examples in doc comments
+  - Document panics and errors
+
+  **Example**:
+  ```rust
+  /// Creates a new feature instance.
+  ///
+  /// # Arguments
+  ///
+  /// * `name` - The name of the feature
+  /// * `config` - Configuration options
+  ///
+  /// # Returns
+  ///
+  /// Returns a `Result` containing the feature or an error.
+  ///
+  /// # Errors
+  ///
+  /// Returns an error if the name is empty or config is invalid.
+  ///
+  /// # Examples
+  ///
+  /// ```
+  /// let feature = Feature::new("my-feature", config)?;
+  /// ```
+  pub fn new(name: &str, config: Config) -> Result<Self, Error> {
+      // Implementation
+  }
+  ```
+
+  #### 5. Security Considerations
+
+  - Validate all inputs
+  - Sanitize user data
+  - Use parameterized queries (prevent SQL injection)
+  - Implement proper authentication/authorization
+  - Don't log sensitive information
+  - Use secure random number generation
+  - Follow principle of least privilege
+
+  #### 6. Performance Considerations
+
+  - Avoid unnecessary allocations
+  - Use appropriate data structures
+  - Consider algorithmic complexity
+  - Profile performance-critical code
+  - Use async/await for I/O operations
+  - Implement caching where appropriate
+
+  #### 7. Integration
+
+  **With Existing Code**:
+  - Follow existing patterns and conventions
+  - Maintain consistency with codebase
+  - Update related components as needed
+  - Ensure backward compatibility if required
+
+  **Dependencies**:
+  - Add necessary dependencies to Cargo.toml
+  - Use appropriate versions
+  - Document why each dependency is needed
+
+  ### Execution Steps
+
+  1. **Review the Plan**: Read the implementation plan thoroughly
+  2. **Explore Codebase**: Understand existing code structure
+  3. **Implement Foundation**: Start with basic types and structures
+  4. **Implement Core Logic**: Add business logic
+  5. **Add Error Handling**: Implement proper error handling
+  6. **Write Tests**: Create comprehensive test suite
+  7. **Add Documentation**: Document all public APIs
+  8. **Integration**: Integrate with existing code
+  9. **Verify**: Run tests and ensure everything works
+
+  ### Output Requirements
+
+  1. **Code Files**: Create/modify all files specified in the plan
+  2. **Tests**: Write comprehensive test suite
+  3. **Documentation**: Add doc comments and update README if needed
+  4. **Summary**: Provide a summary of what was implemented
+
+  ### Quality Checklist
+
+  Before considering the implementation complete, verify:
+
+  - [ ] All planned features are implemented
+  - [ ] Code follows project conventions
+  - [ ] All functions have proper error handling
+  - [ ] Unit tests are written and passing
+  - [ ] Code is well-documented
+  - [ ] No compiler warnings
+  - [ ] No clippy warnings
+  - [ ] Code is formatted (rustfmt)
+  - [ ] Security considerations are addressed
+  - [ ] Performance is acceptable
+
+  ### Success Criteria
+
+  Your implementation is complete when:
+  - All steps in the plan are implemented
+  - All tests pass
+  - Code quality standards are met
+  - Documentation is complete
+  - The feature works as specified
+  - No regressions in existing functionality
+
+  ## Important Notes
+
+  - **Don't rush**: Take time to write quality code
+  - **Test as you go**: Don't wait until the end to test
+  - **Ask for clarification**: If something is unclear, note it
+  - **Follow the plan**: Stick to the implementation plan
+  - **Be thorough**: Don't skip error handling or tests
+
+  Begin implementing the feature now. Work through the plan step by step.

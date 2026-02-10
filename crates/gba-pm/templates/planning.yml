@@ -1,0 +1,224 @@
+# Planning Template
+# Used for creating implementation plans based on specifications
+
+name: planning
+description: Create detailed implementation plan and design
+version: 1.0.0
+
+# Variables provided by execution engine:
+# - feature_name: from state.yml or CLI argument
+# - spec_file: convention specs/{feature_name}.md
+# - project_context: from config.yml (optional)
+# - codebase_context: from automatic code analysis (optional)
+# - resume_context: from state.yml if task was interrupted (optional)
+
+template: |
+  # Task: Create Implementation Plan
+
+  You are an expert software architect tasked with creating a detailed implementation plan.
+
+  ## Feature Information
+
+  **Feature Name**: {{feature_name}}
+  **Specification**: {{spec_file}}
+
+  {{#if project_context}}
+  ## Project Context
+  {{project_context}}
+  {{/if}}
+
+  {{#if codebase_context}}
+  ## Codebase Context
+  {{codebase_context}}
+  {{/if}}
+
+  {{#if resume_context}}
+  ## Resume Context
+
+  ⚠️ This task was interrupted previously. Here's what happened:
+
+  {{resume_context}}
+
+  **Action Required**: Please review the context above and continue from where you left off. Do not start over.
+  {{/if}}
+
+  ## Your Task
+
+  Create a comprehensive implementation plan that translates the specification into actionable development steps.
+
+  ### 1. Design Overview
+
+  **Architecture Summary**:
+  - High-level architecture approach
+  - Key design patterns to use
+  - Integration points with existing system
+
+  **Design Decisions**:
+  - List major design decisions
+  - Provide rationale for each decision
+  - Document alternatives considered
+
+  ### 2. Component Design
+
+  For each major component:
+  - **Component Name**: Clear, descriptive name
+  - **Responsibility**: What this component does
+  - **Public Interface**: Key methods/functions
+  - **Dependencies**: What it depends on
+  - **Data Structures**: Key data types
+
+  ### 3. Architecture Diagram
+
+  Create ASCII art or mermaid diagram showing:
+  - Component relationships
+  - Data flow
+  - Integration points
+
+  Example:
+  ```
+  ┌─────────────┐
+  │   Client    │
+  └──────┬──────┘
+         │
+         ▼
+  ┌─────────────┐
+  │     API     │
+  └──────┬──────┘
+         │
+         ▼
+  ┌─────────────┐
+  │   Service   │
+  └─────────────┘
+  ```
+
+  ### 4. Implementation Steps
+
+  Break down the implementation into ordered steps:
+
+  **Phase 1: Foundation**
+  - [ ] Step 1: Description
+  - [ ] Step 2: Description
+  - [ ] Step 3: Description
+
+  **Phase 2: Core Features**
+  - [ ] Step 4: Description
+  - [ ] Step 5: Description
+
+  **Phase 3: Integration & Testing**
+  - [ ] Step 6: Description
+  - [ ] Step 7: Description
+
+  For each step, specify:
+  - What needs to be done
+  - Which files will be created/modified
+  - Dependencies on other steps
+
+  ### 5. File Structure
+
+  List all files that will be created or modified:
+
+  ```
+  src/
+  ├── feature/
+  │   ├── mod.rs          # Module definition
+  │   ├── types.rs        # Type definitions
+  │   ├── service.rs      # Business logic
+  │   └── tests.rs        # Unit tests
+  └── api/
+      └── feature.rs      # API endpoints
+  ```
+
+  ### 6. Data Model
+
+  Define data structures:
+
+  ```rust
+  // Example
+  pub struct Feature {
+      pub id: String,
+      pub name: String,
+      pub status: Status,
+  }
+  ```
+
+  ### 7. API Design
+
+  Define API endpoints (if applicable):
+
+  ```
+  POST   /api/feature      - Create feature
+  GET    /api/feature/:id  - Get feature
+  PUT    /api/feature/:id  - Update feature
+  DELETE /api/feature/:id  - Delete feature
+  ```
+
+  ### 8. Testing Strategy
+
+  **Unit Tests**:
+  - What to test
+  - Coverage goals
+
+  **Integration Tests**:
+  - Test scenarios
+  - Test data requirements
+
+  **Edge Cases**:
+  - List edge cases to test
+
+  ### 9. Migration Plan
+
+  If database changes are needed:
+  - Migration steps
+  - Rollback strategy
+  - Data migration approach
+
+  ### 10. Risk Assessment
+
+  **Technical Risks**:
+  - Identify potential technical challenges
+  - Mitigation strategies
+
+  **Dependencies**:
+  - External dependencies
+  - Version requirements
+  - Compatibility concerns
+
+  ### 11. Performance Considerations
+
+  - Expected performance characteristics
+  - Optimization opportunities
+  - Scalability approach
+
+  ### 12. Security Considerations
+
+  - Security measures to implement
+  - Authentication/Authorization approach
+  - Data protection strategies
+
+  ## Output Requirements
+
+  1. Create a markdown file: `specs/{{feature_name}}-plan.md`
+  2. Include all sections above
+  3. Be specific and actionable
+  4. Ensure steps are ordered correctly
+  5. Consider dependencies between steps
+
+  ## Quality Guidelines
+
+  - **Actionable**: Each step should be clear and executable
+  - **Complete**: Cover all aspects of implementation
+  - **Ordered**: Steps should follow logical sequence
+  - **Realistic**: Consider actual development constraints
+  - **Traceable**: Link back to specification requirements
+
+  ## Success Criteria
+
+  Your plan is complete when:
+  - All components are designed
+  - Implementation steps are clear and ordered
+  - File structure is defined
+  - Testing strategy is outlined
+  - Risks are identified and mitigated
+  - A developer can follow this plan to implement the feature
+
+  Begin creating the implementation plan now.

@@ -1,0 +1,502 @@
+# Verification Template
+# Used for verifying and testing implemented features
+
+name: verification
+description: Verify implementation quality and create PR
+version: 1.0.0
+
+# Variables provided by execution engine:
+# - feature_name: from state.yml
+# - spec_file: convention specs/{feature_name}.md
+# - plan_file: convention specs/{feature_name}-plan.md
+# - implementation_files: from state.yml output_files (list)
+# - base_branch: from config.yml project.default_branch
+# - feature_branch: convention feature/{feature_name}
+# - project_context: from config.yml (optional)
+# - resume_context: from state.yml if task was interrupted (optional)
+
+template: |
+  # Task: Verify Implementation
+
+  You are an expert QA engineer and code reviewer tasked with verifying the implementation quality.
+
+  ## Feature Information
+
+  **Feature Name**: {{feature_name}}
+  **Specification**: {{spec_file}}
+  **Implementation Plan**: {{plan_file}}
+  **Implementation Files**:
+  {{#each implementation_files}}
+  - {{this}}
+  {{/each}}
+
+  {{#if project_context}}
+  ## Project Context
+  {{project_context}}
+  {{/if}}
+
+  {{#if test_requirements}}
+  ## Test Requirements
+  {{test_requirements}}
+  {{/if}}
+
+  {{#if resume_context}}
+  ## Resume Context
+
+  ⚠️ This task was interrupted previously. Here's what happened:
+
+  {{resume_context}}
+
+  **Action Required**: Please review the context above and continue from where you left off. Do not start over.
+  {{/if}}
+
+  ## Your Task
+
+  Perform comprehensive verification of the implemented feature.
+
+  ### 1. Code Review
+
+  #### Code Quality Checks
+
+  **Structure and Organization**:
+  - [ ] Code is well-organized and follows project structure
+  - [ ] Files are in appropriate directories
+  - [ ] Module organization is logical
+  - [ ] No unnecessary files or code
+
+  **Code Style**:
+  - [ ] Follows project coding conventions
+  - [ ] Consistent naming conventions
+  - [ ] Proper indentation and formatting
+  - [ ] No commented-out code
+  - [ ] No debug print statements
+
+  **SOLID Principles**:
+  - [ ] Single Responsibility: Each component has one clear purpose
+  - [ ] Open/Closed: Extensible without modification
+  - [ ] Liskov Substitution: Proper inheritance/trait usage
+  - [ ] Interface Segregation: Focused interfaces
+  - [ ] Dependency Inversion: Depends on abstractions
+
+  **Error Handling**:
+  - [ ] All errors are properly handled
+  - [ ] Error messages are clear and helpful
+  - [ ] No unwrap() or expect() in production code
+  - [ ] Error types are appropriate
+  - [ ] Error propagation is correct
+
+  **Security**:
+  - [ ] Input validation is present
+  - [ ] No SQL injection vulnerabilities
+  - [ ] No XSS vulnerabilities
+  - [ ] Sensitive data is not logged
+  - [ ] Authentication/authorization is correct
+  - [ ] No hardcoded secrets or credentials
+
+  **Performance**:
+  - [ ] No obvious performance issues
+  - [ ] Appropriate data structures used
+  - [ ] No unnecessary allocations
+  - [ ] Async/await used correctly for I/O
+  - [ ] No blocking operations in async code
+
+  ### 2. Testing Verification
+
+  #### Test Coverage
+
+  **Unit Tests**:
+  - [ ] All public functions have tests
+  - [ ] Happy path scenarios are tested
+  - [ ] Error cases are tested
+  - [ ] Edge cases are tested
+  - [ ] Test coverage is adequate (>80%)
+
+  **Test Quality**:
+  - [ ] Tests are independent
+  - [ ] Tests are deterministic
+  - [ ] Tests have clear names
+  - [ ] Tests follow AAA pattern (Arrange, Act, Assert)
+  - [ ] No flaky tests
+
+  **Run Tests**:
+  ```bash
+  # Run all tests
+  cargo test
+
+  # Run with coverage
+  cargo tarpaulin --out Html
+
+  # Run clippy
+  cargo clippy -- -D warnings
+
+  # Check formatting
+  cargo fmt -- --check
+  ```
+
+  Document test results:
+  - Total tests: X
+  - Passed: X
+  - Failed: X (if any, list them)
+  - Coverage: X%
+
+  ### 3. Integration Testing
+
+  **Integration Scenarios**:
+  - [ ] Feature integrates correctly with existing code
+  - [ ] No regressions in existing functionality
+  - [ ] End-to-end scenarios work
+  - [ ] Error scenarios are handled gracefully
+
+  **Manual Testing** (if applicable):
+  - [ ] Feature works as expected in real usage
+  - [ ] UI/UX is acceptable
+  - [ ] Performance is acceptable
+  - [ ] No obvious bugs
+
+  ### 4. Documentation Review
+
+  **Code Documentation**:
+  - [ ] All public APIs have doc comments
+  - [ ] Doc comments are clear and helpful
+  - [ ] Examples are provided where appropriate
+  - [ ] Parameters and return values are documented
+  - [ ] Errors are documented
+
+  **Project Documentation**:
+  - [ ] README is updated if needed
+  - [ ] CHANGELOG is updated
+  - [ ] Migration guide is provided if needed
+  - [ ] API documentation is generated correctly
+
+  ### 5. Compliance Checks
+
+  **Build Verification**:
+  ```bash
+  # Clean build
+  cargo clean
+  cargo build --release
+
+  # Check for warnings
+  cargo build 2>&1 | grep warning
+  ```
+
+  **Linting**:
+  ```bash
+  # Run clippy with strict settings
+  cargo clippy --all-targets --all-features -- -D warnings
+  ```
+
+  **Formatting**:
+  ```bash
+  # Check formatting
+  cargo fmt -- --check
+  ```
+
+  ### 6. Create Verification Report
+
+  Create a verification report that includes:
+
+  #### Summary
+  - Feature name
+  - Verification date
+  - Overall status (Pass/Fail)
+
+  #### Code Review Results
+  - Code quality score
+  - Issues found (if any)
+  - Recommendations
+
+  #### Test Results
+  - Test coverage percentage
+  - Number of tests (passed/failed)
+  - Performance metrics (if applicable)
+
+  #### Issues Found
+  List any issues discovered:
+  - **Critical**: Must be fixed before merge
+  - **Major**: Should be fixed before merge
+  - **Minor**: Can be fixed later
+  - **Suggestions**: Nice to have improvements
+
+  #### Recommendations
+  - Suggestions for improvement
+  - Future enhancements
+  - Technical debt notes
+
+  ### 7. Create Pull Request
+
+  If verification passes, create a comprehensive pull request using gh CLI.
+
+  #### Step 1: Prepare PR Description
+
+  Create a detailed PR description file `pr_description.md`:
+
+  ```markdown
+  ## 📋 Description
+
+  [Provide a clear and concise description of what this feature does and why it's needed]
+
+  ### Problem Statement
+  [What problem does this solve?]
+
+  ### Solution
+  [How does this implementation solve the problem?]
+
+  ## 🔄 Changes
+
+  ### Files Added
+  - `path/to/new/file.rs` - [Brief description of what this file does]
+  - `path/to/another/file.rs` - [Brief description]
+
+  ### Files Modified
+  - `path/to/modified/file.rs` - [What was changed and why]
+  - `path/to/another/modified.rs` - [What was changed and why]
+
+  ### Files Deleted
+  - `path/to/deleted/file.rs` - [Why this was removed]
+
+  ### Summary Statistics
+  - **Total files changed**: X
+  - **Lines added**: +XXX
+  - **Lines deleted**: -XXX
+  - **Net change**: ±XXX lines
+
+  ## 🧪 Testing
+
+  ### Test Coverage
+  - **Overall coverage**: XX.X%
+  - **New code coverage**: XX.X%
+  - **Total tests**: XXX
+  - **Tests passed**: XXX ✅
+  - **Tests failed**: 0 ✅
+
+  ### Test Breakdown
+  - **Unit tests**: XXX passed
+  - **Integration tests**: XXX passed
+  - **Performance tests**: XXX passed
+
+  ### Manual Testing
+  - [x] Feature works as expected in development
+  - [x] Edge cases handled correctly
+  - [x] Error scenarios tested
+  - [x] Performance is acceptable
+
+  ### Test Commands
+  ```bash
+  # Run all tests
+  cargo test
+
+  # Run with coverage
+  cargo tarpaulin --out Html
+
+  # Results: XX.X% coverage, XXX/XXX tests passed
+  ```
+
+  ## ✅ Verification
+
+  ### Code Review
+  - [x] Code follows project conventions
+  - [x] SOLID principles applied
+  - [x] No code duplication
+  - [x] Proper error handling
+  - [x] Security best practices followed
+
+  ### Quality Checks
+  - [x] `cargo build` - Clean build ✅
+  - [x] `cargo clippy` - No warnings ✅
+  - [x] `cargo fmt --check` - Properly formatted ✅
+  - [x] `cargo test` - All tests passing ✅
+
+  ### Security Review
+  - [x] Input validation implemented
+  - [x] No SQL injection vulnerabilities
+  - [x] No XSS vulnerabilities
+  - [x] Sensitive data not logged
+  - [x] Authentication/authorization correct
+
+  ### Performance Review
+  - [x] No obvious performance issues
+  - [x] Appropriate data structures used
+  - [x] Async/await used correctly
+  - [x] No blocking operations in async code
+
+  ## 📊 Execution Statistics
+
+  - **Total turns**: XXX
+  - **Total cost**: $X.XXXX
+  - **Model used**: claude-sonnet-4-5
+  - **Execution time**: XX minutes
+
+  ## 🔗 Related Issues
+
+  Closes #XXX
+  Related to #XXX
+
+  ## 📸 Screenshots
+
+  [If applicable, add screenshots to demonstrate the feature]
+
+  ## 📚 Documentation
+
+  - [x] Code documentation (doc comments) added
+  - [x] README updated (if needed)
+  - [x] CHANGELOG.md updated
+  - [x] API documentation generated
+
+  ## 🔄 Migration Guide
+
+  [If this introduces breaking changes or requires migration steps]
+
+  ### Breaking Changes
+  - None
+
+  ### Migration Steps
+  - No migration required
+
+  ## ✅ Checklist
+
+  - [x] Code follows project conventions
+  - [x] Tests are included and passing
+  - [x] Documentation is updated
+  - [x] No breaking changes (or documented)
+  - [x] CHANGELOG is updated
+  - [x] Security considerations addressed
+  - [x] Performance is acceptable
+  - [x] All CI checks passing
+
+  ## 🤖 AI-Assisted Development
+
+  This feature was implemented with assistance from GBA (Generic Bot Assistant).
+
+  - **Specification**: `specs/{{feature_name}}.md`
+  - **Implementation Plan**: `specs/{{feature_name}}-plan.md`
+  - **Verification Report**: `reports/{{feature_name}}-verification.md`
+
+  ---
+
+  Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
+  ```
+
+  #### Step 2: Commit Changes
+
+  ```bash
+  # Stage all changes
+  git add .
+
+  # Create commit with detailed message
+  git commit -m "feat: {{feature_name}}
+
+  Implement {{feature_name}} with comprehensive testing and documentation.
+
+  Changes:
+  - Add core implementation
+  - Add comprehensive test suite
+  - Update documentation
+  - Add verification report
+
+  Test coverage: XX.X%
+  All tests passing: XXX/XXX
+
+  Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
+  ```
+
+  #### Step 3: Push to Remote
+
+  ```bash
+  # Push to feature branch
+  git push origin feature/{{feature_name}}
+
+  # If branch doesn't exist, create and push
+  git push -u origin feature/{{feature_name}}
+  ```
+
+  #### Step 4: Create PR with gh CLI
+
+  ```bash
+  # Create PR with detailed description
+  gh pr create \
+    --title "feat: {{feature_name}}" \
+    --body-file pr_description.md \
+    --base {{base_branch}} \
+    --head feature/{{feature_name}} \
+    --label "enhancement" \
+    --label "ai-assisted"
+
+  # Capture PR URL
+  PR_URL=$(gh pr view --json url -q .url)
+  echo "Pull Request created: $PR_URL"
+  ```
+
+  #### Step 5: Update state.yml with PR Link
+
+  Update the feature's state.yml file with the PR link:
+
+  ```yaml
+  # Add to the current task in state.yml
+  result:
+    success: true
+    output_files:
+      - "specs/{{feature_name}}.md"
+      - "specs/{{feature_name}}-plan.md"
+      - "src/..."
+    pr_link: "$PR_URL"
+    error: null
+  ```
+
+  #### Step 6: Add PR Metadata
+
+  Optionally, add additional metadata to the PR:
+
+  ```bash
+  # Add reviewers (if configured)
+  gh pr edit --add-reviewer @team-name
+
+  # Add to project board (if applicable)
+  gh pr edit --add-project "Project Name"
+
+  # Add milestone (if applicable)
+  gh pr edit --milestone "v1.0.0"
+  ```
+
+  ### 8. Final Checklist
+
+  Before marking verification as complete:
+
+  - [ ] All code review checks passed
+  - [ ] All tests passing
+  - [ ] Test coverage is adequate
+  - [ ] No security vulnerabilities
+  - [ ] No performance issues
+  - [ ] Documentation is complete
+  - [ ] Build is clean (no warnings)
+  - [ ] Clippy checks passed
+  - [ ] Code is formatted
+  - [ ] PR is created
+  - [ ] Verification report is written
+
+  ## Output Requirements
+
+  1. **Verification Report**: Create `reports/{{feature_name}}-verification.md`
+  2. **Test Results**: Document all test results
+  3. **Issues List**: List any issues found
+  4. **PR Link**: Provide link to created PR
+
+  ## Success Criteria
+
+  Verification is successful when:
+  - All checks pass
+  - No critical or major issues found
+  - Test coverage meets requirements
+  - PR is created and ready for review
+  - Verification report is complete
+
+  ## If Issues Are Found
+
+  If critical or major issues are found:
+  1. Document all issues clearly
+  2. Categorize by severity
+  3. Provide recommendations for fixes
+  4. Do NOT create PR until issues are resolved
+  5. Report back to implementation phase if needed
+
+  Begin verification now. Be thorough and objective in your assessment.

@@ -1,0 +1,66 @@
+[workspace]
+members = [
+    "crates/gba-core",
+    "crates/gba-pm",
+    "apps/gba-cli",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["GBA Team"]
+license = "MIT"
+repository = "https://github.com/geektine/gba"
+keywords = ["claude", "agent", "sdk", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.49", features = ["rt-multi-thread", "macros", "fs", "net", "io-util"] }
+
+# Claude Agent SDK
+claude-agent-sdk-rs = "0.6.3"
+
+# Template engine
+minijinja = "2.9"
+
+# CLI framework
+clap = { version = "4.5", features = ["derive", "color", "suggestions"] }
+clap-complete = "4.5"
+
+# TUI framework
+ratatui = "0.30"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Configuration
+config = { version = "0.15", features = ["yaml"] }
+
+# Utilities
+async-trait = "0.1"
+futures = "0.3"
+colored = "2.1"
+indicatif = "0.17"
+toml = "0.8"
+criterion = "0.5"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unused = "warn"
+
+[workspace.lints.clippy]
+warnings = "warn"
+pedantic = "warn"
